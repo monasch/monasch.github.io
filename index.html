@@ -28,6 +28,100 @@
     <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
     <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
   <![endif]-->
+
+  <style>
+    .pub-group { font-size: 18px; font-weight: 600; margin: 30px 0 15px; }
+    .pub-list { list-style: none; padding-left: 0; text-align: left; }
+    .pub-list li { margin-bottom: 18px; }
+    .pub-list .pub-title { font-weight: 600; }
+    .news-list { list-style: none; padding-left: 0; font-size: 18px; line-height: 1.5; }
+    .news-list li { margin-bottom: 10px; display: flex; gap: 12px; }
+    .news-list li > .news-date { flex: 0 0 90px; }
+    .news-more summary { cursor: pointer; color: #3580b9; font-size: 16px; margin: 4px 0 10px; }
+    .news-date { display: inline-block; min-width: 90px; font-weight: 600; }
+    #blog .pub-entry, #news, #blog { text-align: left; }
+    #blog .post-link { color: #000; }
+    .post-teaser { margin: 6px 0 8px; }
+    .more-link { margin-top: 10px; }
+  </style>
+
+
+
+
+
+
+
+  <style id="pub-options">
+    :root { --blue: #3580b9; --green: #0b5247; --line: #e3e6e8; }
+    .opt-note { color: #777; font-size: 15px; font-style: italic; }
+    .opt { margin: 0 0 22px; text-align: left; }
+    .opt .thumb.big { width: 520px; height: auto; flex: 0 0 520px; padding: 8px; }
+    .opt .thumb.big img { max-width: 100%; max-height: none; width: 100%; }
+    .blog-card .t { font-size: 20px; }
+    .o1.blog-card { border: 0; padding: 0; }
+    .blog-card .thumb.big { border: 0; padding: 0; }
+    #selected, #news, #blog, #papers { border-top: 1px solid #e6e6e6; margin-top: 60px; padding-top: 50px; }
+    @media (max-width: 991px) { .opt .thumb.big { width: 100%; flex-basis: auto; } .blog-card { flex-direction: column; align-items: flex-start; } }
+    .opt-tag { display: inline-block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b0306a;
+               border: 1px dashed #d9a3bd; border-radius: 4px; padding: 1px 8px; margin-bottom: 10px; }
+    .opt .t { font-weight: 700; font-size: 18px; line-height: 1.35; margin-bottom: 4px; }
+    .opt .a { font-size: 16px; line-height: 1.45; color: #333; margin-bottom: 6px; }
+    .opt .v { font-size: 15px; font-style: italic; color: #555; margin-bottom: 8px; }
+    .opt .thumb { width: 240px; height: 150px; flex: 0 0 240px; display: flex; align-items: center; justify-content: center;
+                  background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .opt .thumb img { max-width: 92%; max-height: 92%; object-fit: contain; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .btns a, .b-green { font-size: 13px; letter-spacing: .5px; border-radius: 6px; padding: 4px 12px; text-decoration: none !important; }
+    .b-outline { border: 1px solid var(--blue); color: var(--blue); }
+    .b-outline:hover { background: var(--blue); color: #fff; }
+    .b-grey { background: #eef1f3; color: #333; }
+    .b-grey:hover { background: #dde3e7; color: #000; }
+    .b-blue { background: var(--blue); color: #fff; border-radius: 999px !important; }
+    .b-blue:hover { background: #23527c; color: #fff; }
+    .b-dark { background: #222; color: #fff; }
+    .b-dark:hover { background: var(--blue); color: #fff; }
+    .b-mini { border: 1px solid #bbb; color: #444; padding: 1px 8px !important; font-size: 11px !important; text-transform: uppercase; }
+    .b-mini:hover { border-color: var(--blue); color: var(--blue); }
+    .b-green { display: inline-block; background: var(--green); color: #fff !important; white-space: nowrap; flex: 0 0 auto; }
+    .btns a { white-space: nowrap; }
+    .b-green:hover { background: #083d35; }
+    .venue-pill { display: inline-block; font-size: 13px; background: #eaf2f9; color: #23527c; border-radius: 999px; padding: 2px 10px; }
+    .o1, .o2, .o3, .o5, .o6, .o7, .o8 { display: flex; gap: 24px; align-items: center; }
+    .o1 { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+    .o2 .vcol { flex: 0 0 110px; text-align: right; border-right: 3px solid var(--blue); padding-right: 14px; }
+    .o2 .vname { font-size: 14px; font-weight: 700; line-height: 1.3; } .o2 .vyear { font-size: 22px; color: var(--blue); font-weight: 300; }
+    .o3 { justify-content: space-between; } .o3 .txt { flex: 1; }
+    .o4 { max-width: 420px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .o4 .thumb { width: 100%; height: 200px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .o4 .body { padding: 14px 16px; } .o4 .v { font-style: normal; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; color: var(--blue); }
+    .o5 .thumb { width: 96px; height: 96px; flex-basis: 96px; } .o5 .thumb img { max-width: none; max-height: 100%; height: 100%; object-fit: cover; }
+    .o5 .t { font-size: 17px; } .vtag { font-size: 12px; background: var(--blue); color: #fff; border-radius: 4px; padding: 1px 7px; vertical-align: 2px; margin-right: 4px; font-weight: 600; }
+    .o6 { border-radius: 12px; padding: 18px; box-shadow: 0 2px 14px rgba(0,0,0,.08); transition: box-shadow .2s; }
+    .o6:hover { box-shadow: 0 4px 22px rgba(0,0,0,.14); } .o6 .thumb { border: 0; }
+    .o7 .year { flex: 0 0 52px; font-size: 20px; font-weight: 700; color: var(--blue); }
+    .o7 .line { align-self: stretch; width: 2px; background: var(--line); flex: 0 0 2px; margin: 0 -6px; }
+    .o8 .thumb { position: relative; } .badge-v { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700;
+        background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: #222; }
+    .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 4px; }
+    .l-icon { font-size: 14px; color: var(--blue); } .l-icon i { margin-right: 3px; }
+    .kick { font-size: 15px; font-weight: 300; color: #555; margin-bottom: 2px; }
+    .teaser { font-size: 16px; line-height: 1.5; margin: 6px 0 10px; }
+    a.plain { color: #000; } a.plain:hover { color: var(--green); }
+    .ob { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); color: inherit !important; text-decoration: none !important; }
+    .ob .band { background: var(--green); color: #fff; padding: 22px 26px 18px; }
+    .ob .band .kick { color: rgba(255,255,255,.85); } .ob .band .t { font-size: 22px; } .ob .band .v { color: rgba(255,255,255,.75); margin: 4px 0 0; }
+    .ob-body { display: flex; gap: 22px; align-items: center; padding: 18px 26px; }
+    .ob-body img { width: 260px; flex: 0 0 260px; border: 1px solid var(--line); border-radius: 6px; }
+    .ob:hover { box-shadow: 0 4px 18px rgba(0,0,0,.1); }
+    .oc { border-left: 4px solid var(--green); padding-left: 20px; }
+    .oc img { width: 100%; max-width: 760px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 14px; }
+    .oc .t { font-size: 22px; }
+    @media (max-width: 767px) {
+      .o1, .o2, .o3, .o5, .o6, .o7, .o8, .ob-body { flex-direction: column; align-items: flex-start; }
+      .o2 .vcol { text-align: left; border-right: 0; border-bottom: 3px solid var(--blue); padding: 0 0 6px; }
+      .o7 .line { display: none; } .ob-body img { width: 100%; flex-basis: auto; }
+    }
+  </style>
 </head>
 
 <body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
@@ -46,6 +140,8 @@
         <ul class="nav navbar-nav">
           <li class="hidden"><a href="#page-top"></a></li>
           <li><a class="page-scroll" href="#about">About</a></li>
+          <li><a class="page-scroll" href="#news">News</a></li>
+          <li><a href="blog/ai-influence-on-iclr-submissions/">Blog</a></li>
           <li><a class="page-scroll" href="#papers">Publications</a></li>
           <li><a href="./CV_MonaSchirmer.pdf" target="_blank">CV</a></li>
         </ul>
@@ -68,175 +164,27 @@
       <div class="col-md-8 col-sm-7">
         <h2>About Me</h2>
 
-        <p><b>Intro&nbsp;</b> Hi! I’m an <a href="https://ellis.eu/">ELLIS</a> PhD student at the
+        <p>Hi! I’m a final-year PhD student at the
           <a href="https://amlab.science.uva.nl/">Amsterdam Machine Learning Lab</a>,
-          supervised by <a href="https://enalisnick.github.io/">Eric&nbsp;Nalisnick</a> and co-supervised by
-          <a href="https://www.bosch-ai.com/research/researcher-pages/t_overviewpage_133.html">Dan&nbsp;Zhang</a>.
+          working with <a href="https://enalisnick.github.io/">Eric&nbsp;Nalisnick</a> and
+          <a href="https://naesseth.github.io/">Christian&nbsp;Naesseth</a>. I’m currently visiting <a href="https://www.michael.muthukrishna.com/muthukrishna-lab/">Michael&nbsp;Muthukrishna</a>’s and
+          <a href="https://www.ethicalintelligencelab.org/">Sydney&nbsp;Levine</a>’s labs at NYU. I’m broadly interested in AI safety and robustness.  
         </p>
 
-        <p><b>Research Interests&nbsp;</b> I’m broadly interested in safety and robustness. My current focus is on measuring and improving the alignment of generative models with human preferences.
-        I am also interested in sequential settings such as <a href="https://proceedings.mlr.press/v162/schirmer22a.html">time series modelling</a>,
-        <a href="https://arxiv.org/abs/2407.12492/">continual learning</a>, and <a href="https://arxiv.org/abs/2507.08721">sequential hypothesis testing</a>.
-        I enjoy applying ML to <a href="https://aclanthology.org/2023.findings-emnlp.774/">social science problems</a>.
-        </p>
+        
+        
 
-        <p><b>Bio&nbsp;</b> I earned a joint M.Sc. in statistics from
-          <a href="https://www.tu.berlin/en/">TU Berlin</a> and
-          <a href="https://www.hu-berlin.de/en">Humboldt University Berlin</a>. I wrote my Master's thesis on continuous-time modeling under the supervision of <a href="http://maja-rita-rudolph.com">Maja Rudolph</a> at the <a href="https://www.bosch-ai.com/">Bosch Center for Artificial Intelligence</a>.
-          I spent some time in France, where I obtained an engineering degree in applied mathematics and economics from <a href="https://www.ensae.fr/en">ENSAE</a>.
+        <p> In the past, I interned at Amazon, JPMorgan, Bosch and worked for the World Bank and the OECD. I completed a Master’s in Statistics and Applied Mathematics at 
+          <a href="https://www.tu.berlin/en/">TU Berlin</a>,
+          <a href="https://www.hu-berlin.de/en">Humboldt University Berlin</a> and <a href="https://www.ensae.fr/en">ENSAE</a>.
           Earlier, I studied economics and political science at
           <a href="https://www.hu-berlin.de/en">Humboldt University Berlin</a> and the
           <a href="https://www.lmu.de/en/">University of Munich</a>.
-
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Papers Section -->
-  <section id="papers" class="container content-section text-center">
-    <div class="row">
-      <div class="col-lg-10 col-lg-offset-1">
-        <h2 class="left-aligned">Publications</h2>
-
-        <!-- Publication 0 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project9.png" alt="ICML2026ws" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Online Safety Monitoring for LLMs</div>
-            <div class="pub-authors"><u>Mona Schirmer</u>, Metod&nbsp;Jazbec, Alexander&nbsp;Timans, Christian&nbsp;Naesseth, Maja&nbsp;Waldron, Eric&nbsp;Nalisnick</div>
-            <div class="pub-venue">Workshop on Hypothesis Testing @ ICML 2026</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2607.02510">PAPER</a> |
-              <a href="https://github.com/monasch/llm-monitor">CODE</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 0 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project8.png" alt="preprint" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">On the Context Sensitivity of LLM Moral Judgment</div>
-            <div class="pub-authors">Adrian&nbsp;Sauter, <u>Mona Schirmer</u></div>
-            <div class="pub-venue">EMNLP 2026</div>
-            <div class="pub-links">
-              <a href="https://adrian-sauter.github.io/contextual_moralchoice/">WEBSITE</a> |
-              <a href="https://arxiv.org/abs/2603.23114">PAPER</a> |
-              <a href="https://github.com/adrian-sauter/contextual_moralchoice">CODE</a> |
-              <a href="files/posters/contextual_moralchoice.pdf" target="_blank">POSTER</a> |
-              <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fadrian-sauter.github.io%2Fassets%2Fpptx%2Fcontextual_moralchoice.pptx">SLIDES</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 1 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project7.png" alt="facct" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Aligning Recommendations with User Popularity Preferences</div>
-            <div class="pub-authors"><u>Mona Schirmer</u>, Anton&nbsp;Thielmann, Pola&nbsp;Schwöbel, Thomas&nbsp;Martynec, Giuseppe&nbsp;Di&nbsp;Benedetto, Ben&nbsp;London, Yannik&nbsp;Stein</div>
-            <div class="pub-venue">FAccT 2026</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2604.01036">PAPER</a>
-              <a href="https://www.youtube.com/watch?v=CgLVmPeu6mg">VIDEO</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 1 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project6.png" alt="monitor" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Monitoring Risks in Test-time Adaptation</div>
-            <div class="pub-authors"><u>Mona Schirmer*</u>, Metod&nbsp;Jazbec*, Christian&nbsp;Naesseth, Eric&nbsp;Nalisnick</div>
-            <div class="pub-venue">NeurIPS 2025</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2507.08721">PAPER</a> |
-              <a href="https://github.com/monasch/tta-monitor">CODE</a> |
-              <a href="https://slideslive.com/39044359/monitoring-risks-in-testtime-adaptation">VIDEO</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 2 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project5.png" alt="STAD" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Temporal Test-Time Adaptation with State-Space Models</div>
-            <div class="pub-authors"><u>Mona Schirmer</u>, Dan&nbsp;Zhang, Eric&nbsp;Nalisnick</div>
-            <div class="pub-venue">TMLR 2025</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2407.12492/">PAPER</a> |
-              <a href="https://github.com/monasch/tta-monitor/blob/main/lib/methods/mvmf.py">CODE</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 3 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project4.png" alt="DivDis" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Beyond Top-Class Agreement: Using Divergences to Forecast Performance under Distribution Shift</div>
-            <div class="pub-authors"><u>Mona Schirmer</u>, Dan&nbsp;Zhang, Eric&nbsp;Nalisnick</div>
-            <div class="pub-venue">DistShift Workshop @ NeurIPS 2023</div>
-            <div class="pub-links">
-              <a href="https://arxiv.org/abs/2312.08033/">PAPER</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 4 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project3.png" alt="EconBERTa" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">EconBERTa: Towards Robust Extraction of Named Entities in Economics</div>
-            <div class="pub-authors">
-              Karim&nbsp;Lasri, Pedro&nbsp;Vitor&nbsp;Quinta&nbsp;de&nbsp;Castro, <u>Mona&nbsp;Schirmer</u>,
-              Luis&nbsp;Eduardo&nbsp;San&nbsp;Martin, Linxi&nbsp;Wang, Tomáš&nbsp;Dulka,
-              Haaya&nbsp;Naushan, John&nbsp;Pougué-Biyong, Arianna&nbsp;Legovini, Samuel&nbsp;Fraiberger
-            </div>
-            <div class="pub-venue">EMNLP Findings 2023</div>
-            <div class="pub-links">
-              <a href="https://aclanthology.org/2023.findings-emnlp.774/">PAPER</a> |
-              <a href="https://github.com/worldbank/econberta-econie">CODE</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Publication 5 -->
-        <div class="pub-entry">
-          <div class="pub-image">
-            <img src="img/project2.png" alt="CRU" style="max-height:300px; width:300px;">
-          </div>
-          <div class="pub-text">
-            <div class="pub-title">Modeling Irregular Time Series with Continuous Recurrent Units</div>
-            <div class="pub-authors"><u>Mona Schirmer</u>, Mazin&nbsp;Eltayeb, Stefan&nbsp;Lessmann, Maja&nbsp;Rudolph</div>
-            <div class="pub-venue">ICML 2022</div>
-            <div class="pub-links">
-              <a href="https://proceedings.mlr.press/v162/schirmer22a.html">PAPER</a> |
-              <a href="https://github.com/boschresearch/Continuous-Recurrent-Units">CODE</a> |
-              <a href="https://slideslive.com/38983853/modeling-irregular-time-series-with-continuous-recurrent-units?locale=de">VIDEO</a> 
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
 
   <!-- Links Section -->
   <section id="links" class="container content-section text-center">
@@ -263,10 +211,106 @@
     </div>
   </section>
 
+  <!-- Selected Publications -->
+  <section id="selected" class="container content-section">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1">
+        <h2>Selected Publications</h2>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project8.png" alt=""></div><div>
+  <div class="t">On the Context Sensitivity of LLM Moral Judgment</div><div class="a">Adrian&nbsp;Sauter, <u>Mona Schirmer</u></div>
+  <span class="venue-pill">EMNLP 2026</span><div class="btns"><a class="b-outline" href="https://adrian-sauter.github.io/contextual_moralchoice/" target="_blank"><i class="fa fa-globe"></i> Website</a><a class="b-outline" href="https://arxiv.org/abs/2603.23114" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/adrian-sauter/contextual_moralchoice" target="_blank"><i class="fa fa-github"></i> Code</a><a class="b-outline" href="files/posters/contextual_moralchoice.pdf" target="_blank"><i class="fa fa-picture-o"></i> Poster</a><a class="b-outline" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fadrian-sauter.github.io%2Fassets%2Fpptx%2Fcontextual_moralchoice.pptx" target="_blank"><i class="fa fa-desktop"></i> Slides</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project9.png" alt=""></div><div>
+  <div class="t">Online Safety Monitoring for LLMs</div><div class="a"><u>Mona Schirmer</u>, Metod&nbsp;Jazbec, Alexander&nbsp;Timans, Christian&nbsp;Naesseth, Maja&nbsp;Waldron, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">Workshop on Hypothesis Testing @ ICML 2026</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2607.02510" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/monasch/llm-monitor" target="_blank"><i class="fa fa-github"></i> Code</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project6.png" alt=""></div><div>
+  <div class="t">Monitoring Risks in Test-time Adaptation</div><div class="a"><u>Mona Schirmer*</u>, Metod&nbsp;Jazbec*, Christian&nbsp;Naesseth, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">NeurIPS 2025</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2507.08721" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/monasch/tta-monitor" target="_blank"><i class="fa fa-github"></i> Code</a><a class="b-outline" href="https://slideslive.com/39044359/monitoring-risks-in-testtime-adaptation" target="_blank"><i class="fa fa-play-circle"></i> Video</a></div></div></div></div>
+        <p class="more-link"><a class="page-scroll" href="#papers">All publications &darr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section id="news" class="container content-section">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1">
+        <h2>News</h2>
+        <ul class="news-list">
+          <li><span class="news-date">Dec 2026</span> <span class="news-text">Our new blog post is out: <a href="blog/ai-influence-on-iclr-submissions/">Is Holm Correction the New &ldquo;Delve&rdquo;?</a></span></li>
+          <li><span class="news-date">Oct 2026</span> <span class="news-text"><a href="https://adrian-sauter.github.io/" target="_blank">Adrian Sauter</a> is presenting our paper on the context sensitivity of LLM moral judgment at EMNLP 2026 in Budapest. Say hi if you are there!</span></li>
+          <li><span class="news-date">Oct 2026</span> <span class="news-text">Our EMNLP paper now has its own <a href="https://adrian-sauter.github.io/contextual_moralchoice/" target="_blank">project website</a>.</span></li>
+          <li><span class="news-date">Sep 2026</span> <span class="news-text">Off to New York: starting my research visit at NYU.</span></li>
+          <li><span class="news-date">Aug 2026</span> <span class="news-text">Our work on LLM monitoring will be at the <a href="https://safe-ai-workshop.github.io/uai-2026/" target="_blank">2nd Workshop on Safe AI</a> at UAI 2026, right here in Amsterdam.</span></li>
+          <li><span class="news-date">Aug 2026</span> <span class="news-text">Happy to share that our paper on the context sensitivity of LLM moral judgment was accepted to EMNLP 2026!</span></li>
+        </ul>
+        <details class="news-more"><summary>Older news</summary>
+        <ul class="news-list">
+          <li><span class="news-date">Jul 2026</span> <span class="news-text">Our LLM monitoring paper is part of the <a href="https://icml.cc/virtual/2026/workshop/54092" target="_blank">Hypothesis Testing Workshop</a> at ICML 2026 in Seoul.</span></li>
+          <li><span class="news-date">Jun 2026</span> <span class="news-text">In Montr&eacute;al for FAccT 2026, presenting our paper on aligning recommendations with user popularity preferences.</span></li>
+          <li><span class="news-date">Jun 2026</span> <span class="news-text">Spending the summer at JPMorgan AI Research, working on LLM safety with <a href="https://salimamoukou.github.io/" target="_blank">Salim Amoukou</a>.</span></li>
+          <li><span class="news-date">Apr 2026</span> <span class="news-text">Heading to ICLR 2026 in Rio de Janeiro to present our TMLR paper on temporal test-time adaptation.</span></li>
+          <li><span class="news-date">Apr 2026</span> <span class="news-text">The <a href="https://arxiv.org/abs/2604.01036" target="_blank">preprint</a> of our FAccT paper is now on arXiv.</span></li>
+          <li><span class="news-date">Mar 2026</span> <span class="news-text">Thrilled that our paper on aligning recommendations with user popularity preferences was accepted to FAccT 2026!</span></li>
+          <li><span class="news-date">Oct 2025</span> <span class="news-text">Our paper on temporal test-time adaptation with state-space models was accepted to TMLR and received a Journal-to-Conference certification.</span></li>
+          <li><span class="news-date">Sep 2025</span> <span class="news-text">Our work on monitoring risks in test-time adaptation is headed to NeurIPS 2025!</span></li>
+          <li><span class="news-date">Jun 2025</span> <span class="news-text">Joining Amazon Music in Berlin as an Applied Scientist intern.</span></li>
+        </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section id="blog" class="container content-section">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1">
+        <h2>Blog</h2>
+<div class="opt">
+<div class="o1 blog-card"><div class="thumb big"><a href="blog/ai-influence-on-iclr-submissions/"><img src="blog/ai-influence-on-iclr-submissions/img/overview_figure.png" alt="Overview figure of the blog post: extracting research ideas from 10 years of ICLR; niche methods spike as much as breakthroughs; they came out of nowhere"></a></div><div>
+  <div class="kick">Is Holm Correction the New &ldquo;Delve&rdquo;?</div><div class="t"><a class="plain" href="blog/ai-influence-on-iclr-submissions/">Tracing AI Influence on Research Design in ICLR Submissions</a></div>
+  <div class="v">December 2026</div><div class="btns"><a class="b-outline" href="blog/ai-influence-on-iclr-submissions/"><i class="fa fa-book"></i> Read the post</a></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Papers Section (full list) -->
+  <section id="papers" class="container content-section">
+    <div class="row">
+      <div class="col-lg-10 col-lg-offset-1">
+        <h2>Publications</h2>
+        <h3 class="pub-group">Conference &amp; Journal Papers</h3>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project8.png" alt=""></div><div>
+  <div class="t">On the Context Sensitivity of LLM Moral Judgment</div><div class="a">Adrian&nbsp;Sauter, <u>Mona Schirmer</u></div>
+  <span class="venue-pill">EMNLP 2026</span><div class="btns"><a class="b-outline" href="https://adrian-sauter.github.io/contextual_moralchoice/" target="_blank"><i class="fa fa-globe"></i> Website</a><a class="b-outline" href="https://arxiv.org/abs/2603.23114" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/adrian-sauter/contextual_moralchoice" target="_blank"><i class="fa fa-github"></i> Code</a><a class="b-outline" href="files/posters/contextual_moralchoice.pdf" target="_blank"><i class="fa fa-picture-o"></i> Poster</a><a class="b-outline" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fadrian-sauter.github.io%2Fassets%2Fpptx%2Fcontextual_moralchoice.pptx" target="_blank"><i class="fa fa-desktop"></i> Slides</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project7.png" alt=""></div><div>
+  <div class="t">Aligning Recommendations with User Popularity Preferences</div><div class="a"><u>Mona Schirmer</u>, Anton&nbsp;Thielmann, Pola&nbsp;Schwöbel, Thomas&nbsp;Martynec, Giuseppe&nbsp;Di&nbsp;Benedetto, Ben&nbsp;London, Yannik&nbsp;Stein</div>
+  <span class="venue-pill">FAccT 2026</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2604.01036" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://www.youtube.com/watch?v=CgLVmPeu6mg" target="_blank"><i class="fa fa-play-circle"></i> Video</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project6.png" alt=""></div><div>
+  <div class="t">Monitoring Risks in Test-time Adaptation</div><div class="a"><u>Mona Schirmer*</u>, Metod&nbsp;Jazbec*, Christian&nbsp;Naesseth, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">NeurIPS 2025</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2507.08721" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/monasch/tta-monitor" target="_blank"><i class="fa fa-github"></i> Code</a><a class="b-outline" href="https://slideslive.com/39044359/monitoring-risks-in-testtime-adaptation" target="_blank"><i class="fa fa-play-circle"></i> Video</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project5.png" alt=""></div><div>
+  <div class="t">Temporal Test-Time Adaptation with State-Space Models</div><div class="a"><u>Mona Schirmer</u>, Dan&nbsp;Zhang, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">TMLR 2025</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2407.12492/" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/monasch/tta-monitor/blob/main/lib/methods/mvmf.py" target="_blank"><i class="fa fa-github"></i> Code</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project3.png" alt=""></div><div>
+  <div class="t">EconBERTa: Towards Robust Extraction of Named Entities in Economics</div><div class="a">Karim&nbsp;Lasri, Pedro&nbsp;Vitor&nbsp;Quinta&nbsp;de&nbsp;Castro, <u>Mona&nbsp;Schirmer</u>, Luis&nbsp;Eduardo&nbsp;San&nbsp;Martin, Linxi&nbsp;Wang, Tomáš&nbsp;Dulka, Haaya&nbsp;Naushan, John&nbsp;Pougué-Biyong, Arianna&nbsp;Legovini, Samuel&nbsp;Fraiberger</div>
+  <span class="venue-pill">EMNLP Findings 2023</span><div class="btns"><a class="b-outline" href="https://aclanthology.org/2023.findings-emnlp.774/" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/worldbank/econberta-econie" target="_blank"><i class="fa fa-github"></i> Code</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project2.png" alt=""></div><div>
+  <div class="t">Modeling Irregular Time Series with Continuous Recurrent Units</div><div class="a"><u>Mona Schirmer</u>, Mazin&nbsp;Eltayeb, Stefan&nbsp;Lessmann, Maja&nbsp;Rudolph</div>
+  <span class="venue-pill">ICML 2022</span><div class="btns"><a class="b-outline" href="https://proceedings.mlr.press/v162/schirmer22a.html" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/boschresearch/Continuous-Recurrent-Units" target="_blank"><i class="fa fa-github"></i> Code</a><a class="b-outline" href="https://slideslive.com/38983853/modeling-irregular-time-series-with-continuous-recurrent-units?locale=de" target="_blank"><i class="fa fa-play-circle"></i> Video</a></div></div></div></div>
+        <h3 class="pub-group">Workshop Papers</h3>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project9.png" alt=""></div><div>
+  <div class="t">Online Safety Monitoring for LLMs</div><div class="a"><u>Mona Schirmer</u>, Metod&nbsp;Jazbec, Alexander&nbsp;Timans, Christian&nbsp;Naesseth, Maja&nbsp;Waldron, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">Workshop on Hypothesis Testing @ ICML 2026</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2607.02510" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a><a class="b-outline" href="https://github.com/monasch/llm-monitor" target="_blank"><i class="fa fa-github"></i> Code</a></div></div></div></div>
+<div class="opt"><div class="o1"><div class="thumb"><img src="img/project4.png" alt=""></div><div>
+  <div class="t">Beyond Top-Class Agreement: Using Divergences to Forecast Performance under Distribution Shift</div><div class="a"><u>Mona Schirmer</u>, Dan&nbsp;Zhang, Eric&nbsp;Nalisnick</div>
+  <span class="venue-pill">DistShift Workshop @ NeurIPS 2023</span><div class="btns"><a class="b-outline" href="https://arxiv.org/abs/2312.08033/" target="_blank"><i class="fa fa-file-pdf-o"></i> Paper</a></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container text-center">
-      <p>Template adjusted from <a href="https://lucy3.github.io/">Lucy Li</a>.</p>
     </div>
   </footer>
 
@@ -276,5 +320,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.3/jquery.easing.min.js"></script>
   <script src="js/grayscale.min.js"></script>
   <script src="js/common.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c0a1a9d6d3845278a3008464ff1687b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

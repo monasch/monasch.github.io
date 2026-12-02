@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Metadata, OpenGraph and Schema.org -->
+
+
+
+
+<!-- Standard metadata -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>
+  
+  
+    
+      Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions | Mona Schirmer
+    
+  
+</title>
+<meta name="author" content="Mona Schirmer">
+<meta name="description" content="LLMs are now involved in every stage of AI research, often supporting ideation, implementation, writing, and searching for relevant literature. Today, even a fully automated AI scientist seems only months away. But to what extent does LLM assistance shape researchers' choices? We analyzed all papers submitted to ICLR in the last 10 years and extracted the elements that make up each paper's research idea. Inspecting the toolkit AI researchers use to solve technical challenges, we find that seemingly niche statistical methods such as Holm correction spiked this year — a surge comparable to recent breakthroughs like on-policy distillation. Unlike breakthroughs, however, these techniques cannot be traced to a citation that popularized them, suggesting that LLMs have recommended them in the first place.">
+
+  <meta name="keywords" content="machine-learning, ml, deep-learning, reinforcement-learning, icl# add your own keywords or leave empty">
+
+
+
+
+
+
+
+
+
+
+<!-- Security: Content Security Policy -->
+<!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
+<!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;">
+<style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style>
+
+<!-- Tailwind-first core styles -->
+<link rel="stylesheet" href="../assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62">
+
+
+
+
+
+
+
+<!-- Icons -->
+
+  
+<!-- Font Awesome -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous">
+
+<!-- Academicons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous">
+
+<!-- Scholar Icons -->
+<link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous">
+
+
+
+<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
+
+<!-- Code Syntax Highlighting -->
+<link defer rel="stylesheet" href="../assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
+
+<!-- Styles -->
+
+<link rel="stylesheet" href="../assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1">
+
+
+  <!-- Dark Mode -->
+  <script src="../assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script>
+  <link defer rel="stylesheet" href="../assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark">
+  <script>
+    localStorage.setItem("theme", "light");
+    initTheme();
+  </script>
+
+
+
+
+
+
+
+  <!-- Image Features -->
+  
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  <!-- Right-to-left support -->
+  
+
+
+
+
+
+
+
+
+    <link rel="stylesheet" href="../assets/css/al-folio-distill.css?v=fb7196ec07cb5299d51b2cbdc69c23d7">
+
+    <!-- Distill js (vendored + integrity-pinned; see assets/js/distillpub/provenance.json) -->
+    <script>
+  window.alFolioDistill = window.alFolioDistill || {};
+  window.alFolioDistill.templateLoader = {"url":"../assets/js/distillpub/template.v2.js","integrity":"sha256-R5CDHO0C98TyAJss32l4ztqDUfAGDTtZ3Zs6qxMuJxo=","remote":false};
+</script>
+<script src="../assets/js/distillpub/template.v2.js" integrity="sha256-R5CDHO0C98TyAJss32l4ztqDUfAGDTtZ3Zs6qxMuJxo="></script>
+<script src="../assets/js/distillpub/transforms.v2.js" integrity="sha256-XYVZD1ZSuRCrJBEBl0nIPvWlo/u5tzmtyStFV7a/PTk="></script>
+    
+  
+<style>
+  d-title { background: #e9f2ef; padding: 56px 0 48px !important; margin-bottom: 0 !important; }
+  d-title h1 { color: #000 !important; margin: 0 !important; }
+  d-title h1 span { color: #000 !important; }
+  d-title .title-kicker { color: #555 !important; }
+  @media (min-width: 768px) {
+    d-byline .byline .authors-affiliations { grid-column: span 3; grid-template-columns: 170px 1fr; }
+  }
+  d-title .title-kicker { display: block; font-weight: 400; font-size: 0.66em; line-height: 1.3; opacity: .9; margin-bottom: .35em; }
+  d-title .title-main { display: block; }
+  d-byline .author, d-byline .author .name, d-byline .author a, d-byline .name { color: #000 !important; font-weight: 700; }
+  d-byline { border-top: 0 !important; border-bottom: 0 !important; }
+  .ms-lede { grid-column: text; margin: 0 0 1.6em; padding: 0; }
+  img[src*="extraction_figure"] { display: block; width: 80% !important; margin: 0 auto; }   /* extraction figure a bit smaller */
+  .ms-lede p { font-size: 1.06rem; line-height: 1.65; color: rgba(0,0,0,.8); margin: 0; }
+</style>
+
+<link href="https://fonts.googleapis.com/css?family=Lato:300,400,600,700" rel="stylesheet" type="text/css">
+<style>
+  header::after { display: none !important; }            /* no ICLR banner */
+  #light-toggle { display: none !important; }
+  :root, html[data-theme] { --global-theme-color: #3580b9 !important; --global-hover-color: #23527c !important; }
+  .ms-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: #fff;
+            font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 1px;
+            border-bottom: 1px solid #eee; }
+  .ms-nav .ms-wrap { max-width: 1170px; margin: 0 auto; padding: 20px 15px; display: flex;
+            align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .ms-nav a { color: #000 !important; text-decoration: none !important; }
+  .ms-nav .ms-brand { font-size: 18px; font-weight: 700; line-height: 50px; }
+  .ms-nav .ms-brand .light { font-weight: 300; }
+  .ms-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+  .ms-nav li a { display: block; font-size: 14px; font-weight: 300; padding: 0 15px; line-height: 50px; }
+  .ms-nav li a:hover { color: rgba(0,0,0,.6) !important; }
+  .ms-nav li.active a { font-weight: 600; }
+  body { padding-top: 90px; }
+  @media (max-width: 767px) { .ms-nav { position: static; } body { padding-top: 0; } .ms-nav .ms-wrap { padding: 10px 15px; } }
+  .ms-footer { font-family: Lato, "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px;
+               text-align: center; padding: 40px 0 30px; color: #000; }
+  .ms-footer a { color: #3580b9; }
+</style>
+
+<style>
+  .ms-cite { grid-column: text; margin-bottom: 1.5em; }
+  .ms-sep { grid-column: page-start / text-end; border: 0; border-top: 1px solid rgba(0,0,0,.1); margin: 0 0 1.5em; width: 100%; }
+  .ms-cite p { font-size: 13px; color: rgba(0,0,0,.65); margin: .4em 0; }
+  .ms-cite-box { position: relative; background: #f7f7f7; border: 1px solid #e3e3e3; border-radius: 6px; padding: 10px 64px 10px 12px; margin-bottom: 1em; }
+  .ms-cite-box p, .ms-cite-box pre { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(0,0,0,.8); white-space: pre-wrap; word-break: break-word; background: none; border: 0; padding: 0; }
+  .ms-copy { position: absolute; top: 8px; right: 8px; font-size: 12px; border: 1px solid #c8c8c8; color: #555; background: #fff; border-radius: 4px; padding: 2px 10px; cursor: pointer; }
+  .ms-copy:hover { background: #eee; color: #000; }
+</style>
+<meta name="citation_title" content="Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions">
+<meta name="citation_author" content="Mona Schirmer">
+<meta name="citation_author" content="Edward Eichhorn">
+<meta name="citation_author" content="Metod Jazbec">
+<meta name="citation_author" content="Eric Nalisnick">
+<meta name="citation_author" content="Michael Muthukrishna">
+<meta name="citation_publication_date" content="2026/12/02">
+<meta name="citation_public_url" content="https://monasch.github.io/blog/ai-influence-on-iclr-submissions/">
+</head>
+
+  <body>
+<d-front-matter>
+    <script async type="text/json">
+      {
+            "title": "Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions",
+            "description": "LLMs are now involved in every stage of AI research, often supporting ideation, implementation, writing, and searching for relevant literature. Today, even a fully automated AI scientist seems only months away. But to what extent does LLM assistance shape researchers' choices? We analyzed all papers submitted to ICLR in the last 10 years and extracted the elements that make up each paper's research idea. Inspecting the toolkit AI researchers use to solve technical challenges, we find that seemingly niche statistical methods such as Holm correction spiked this year — a surge comparable to recent breakthroughs like on-policy distillation. Unlike breakthroughs, however, these techniques cannot be traced to a citation that popularized them, suggesting that LLMs have recommended them in the first place.",
+            "published": "December 2, 2026",
+            "authors": [
+  {
+    "author": "Mona Schirmer",
+    "authorURL": "",
+    "affiliations": [
+      {
+        "name": "New York University",
+        "url": ""
+      },
+      {
+        "name": "University of Amsterdam",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "author": "Edward Eichhorn",
+    "authorURL": "",
+    "affiliations": [
+      {
+        "name": "New York University",
+        "url": ""
+      },
+      {
+        "name": "University of Tübingen",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "author": "Metod Jazbec",
+    "authorURL": "",
+    "affiliations": [
+      {
+        "name": "University of Amsterdam",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "author": "Eric Nalisnick",
+    "authorURL": "",
+    "affiliations": [
+      {
+        "name": "Johns Hopkins University",
+        "url": ""
+      }
+    ]
+  },
+  {
+    "author": "Michael Muthukrishna",
+    "authorURL": "",
+    "affiliations": [
+      {
+        "name": "New York University",
+        "url": ""
+      },
+      {
+        "name": "London School of Economics",
+        "url": ""
+      }
+    ]
+  }
+],
+            "katex": {
+              "delimiters": [
+                {
+                  "left": "$",
+                  "right": "$",
+                  "display": false
+                },
+                {
+                  "left": "$$",
+                  "right": "$$",
+                  "display": true
+                }
+              ]
+            }
+          }
+    </script>
+  </d-front-matter>
+
+  
+    <!-- Header -->
+    <nav class="ms-nav" role="navigation"><div class="ms-wrap"><a class="ms-brand" href="../../index.html"><span class="light">Mona</span> Schirmer</a><ul><li class=""><a href="../../index.html#about">About</a></li><li class=""><a href="../../index.html#news">News</a></li><li class="active"><a href="../../index.html#blog">Blog</a></li><li class=""><a href="../../index.html#papers">Publications</a></li><li class=""><a href="../../CV_MonaSchirmer.pdf" target="_blank">CV</a></li></ul></div><button id="light-toggle" hidden aria-hidden="true"></button></nav>
+
+
+    <!-- Content -->
+    <div class="post distill">
+      <d-title><h1><span class="title-kicker">Is Holm Correction the New “Delve”?</span><span class="title-main">Tracing AI Influence on Research Design in ICLR Submissions</span></h1></d-title>
+      
+        <d-byline></d-byline>
+      
+
+      <d-article>
+        
+          <d-contents>
+            <nav class="l-text figcaption">
+              <h3>Contents</h3>
+              
+                <div>
+                  <a href="#ai-assistance-in-ai-research">AI assistance in AI research</a>
+                </div>
+                
+              
+                <div>
+                  <a href="#extracting-research-ideas-from-10-years-of-iclr">Extracting research ideas from 10 years of ICLR</a>
+                </div>
+                
+              
+                <div>
+                  <a href="#measuring-excessive-use-of-tools">Measuring excessive use of tools</a>
+                </div>
+                
+              
+                <div>
+                  <a href="#tracing-the-source-of-the-excess-use">Tracing the source of the excess use</a>
+                </div>
+                
+              
+                <div>
+                  <a href="#how-essential-are-excess-tools-to-the-paper-s-contribution">How essential are excess tools to the paper's contribution?</a>
+                </div>
+                
+              
+                <div>
+                  <a href="#discussion">Discussion</a>
+                </div>
+                
+              
+            </nav>
+          </d-contents>
+      <div class="ms-lede"><p>LLMs are now involved in every stage of AI research, often supporting ideation, implementation, writing, and searching for relevant literature. Today, even a fully automated AI scientist seems only months away. But to what extent does LLM assistance shape researchers' choices? We analyzed all papers submitted to ICLR in the last 10 years and extracted the elements that make up each paper's research idea. Inspecting the toolkit AI researchers use to solve technical challenges, we find that seemingly niche statistical methods such as Holm correction spiked this year — a surge comparable to recent breakthroughs like on-policy distillation. Unlike breakthroughs, however, these techniques cannot be traced to a citation that popularized them, suggesting that LLMs have recommended them in the first place.</p></div>
+
+        
+
+        <style>
+  /* paragraph headings: **Heading** at the start of a paragraph */
+  d-article p > strong:first-child { font-weight: 700; color: #0b5247; }
+  /* collapsible examples: wrap long JSON lines instead of scrolling sideways */
+  d-article details pre, d-article details code { white-space: pre-wrap; word-break: break-word; }
+  /* list without extra space between items */
+  d-article ul.tight-list li { margin-bottom: 0; }
+</style>
+
+<div class="l-body">
+  
+
+
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <source class="responsive-img-srcset" srcset="img/overview_figure-480.webp 480w,img/overview_figure-800.webp 800w,img/overview_figure-1400.webp 1400w," type="image/webp" sizes="95vw"></source>
+      
+    
+    <img src="img/overview_figure.png" class="img-fluid" width="100%" height="auto" alt="Three framed panels. Left, titled Extracting research ideas from 10 years of ICLR: a stack of papers next to the ICLR logo, with arrows down to three boxes side by side, Problem, Method and Evaluation; under Method hang three dark green pills, Tool 1, Tool 2 and Tool 3. Middle, titled Niche methods spike as much as breakthroughs: frequency (share of papers) per year from 2017 to 2027 for On-policy distillation (top) and Holm correction (bottom); both stay near zero until a sharp jump in 2027. Right, titled They came out of nowhere: Sankey diagrams linking the ICLR 2027 papers that use each tool (left) to the references they cite (right), the Holm correction one in light rose. For On-policy distillation, 85% of the papers cite Agarwal 2024. For Holm correction the citations spread over many references: the most shared, Holm 1979, is cited by only 37%." loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });">
+  </picture>
+
+  
+</figure>
+
+</div>
+
+<h2 id="ai-assistance-in-ai-research">AI assistance in AI research</h2>
+
+<p>Since ChatGPT was released in November 2022, LLMs have become part of how researchers work, causing conspicuous changes in academic writing. Researchers started using ChatGPT to correct grammar, rephrase paragraphs, and cowrite entire sections. This left a trace in the vocabulary used in scientific writing <d-cite key="kobak2025delving"></d-cite>. Certain style words like “delve,” “potential,” and “significant” suddenly increased in frequency. The surge in these ChatGPT-style words came close to the spike in vocabulary associated with major research trends, such as “COVID” in biomedical research in 2020.</p>
+
+<p><strong>From writing assistance to research agents</strong> Today, LLMs can do much more than help us write. LLMs now perform well at most skills an AI researcher needs, including writing, coding, literature search, and mathematics. Let’s recap when LLMs acquired important research skills (see figure below): Writing assistance started with ChatGPT in November 2022. A major leap in coding came with the release of Claude 3.5 Sonnet in June 2024, a model that could solve nearly 50% of real-world GitHub issues on SWE-bench. An early command-line coding agent, Claude Code, was released in May 2025, and its update in October 2025 made it the new default for developers. Faithful literature research became possible with OpenAI Deep Research in February 2025. Olympiad-level mathematics benchmarks became saturated throughout 2025, and lastly, a Millennium Prize Problem that had puzzled mathematicians for decades was solved by OpenAI agents in September this year. Combining all of the above skills and producing research papers end-to-end has emerged as a new research direction in AI. The goal is a fully autonomous AI scientist that generates research ideas <d-cite key="si2025can,baek2025researchagent,artiles2026alien,ghafarollahi2025sciagents"></d-cite>, tests research hypotheses <d-cite key="huang2025falsification,gottweis2025coscientist,schmidgall2025agentlab"></d-cite>, and iteratively improves its own research pipeline <d-cite key="lu2024aiscientist,nam2026scientisttwo"></d-cite>.</p>
+<div class="l-body">
+  
+
+
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <source class="responsive-img-srcset" srcset="img/ai_timeline-480.webp 480w,img/ai_timeline-800.webp 800w,img/ai_timeline-1400.webp 1400w," type="image/webp" sizes="95vw"></source>
+      
+    
+    <img src="img/ai_timeline.png" class="img-fluid" width="100%" height="auto" alt="Timeline of AI milestones from ChatGPT in November 2022 to OpenAI agents solving the Navier–Stokes problem in September 2026" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });">
+  </picture>
+
+  
+</figure>
+
+</div>
+
+<p><strong>In this blog post</strong>, we ask how LLMs are influencing AI research <em>today</em>. Do LLMs change what problems we choose, which methods we propose, and how we evaluate them? Our approach and findings:</p>
+
+<ul>
+  <li>We analyzed <strong>all papers submitted to ICLR in the last 10 years</strong> and extracted each paper’s research idea (problem, method, and evaluation).</li>
+  <li>Investigating the technical tools authors use in their methods, we measured “excess usage”: how much more often a technique shows up than past trends would predict.</li>
+  <li>We make a surprising observation: <strong>Niche statistical tools, such as Holm correction, experience a spike this year similar to state-of-the-art methods</strong>.</li>
+  <li>Analyzing citation networks, we confirm that these techniques cannot be traced back to a line of work that popularized them. <strong>This suggests that LLM assistance popularized them in the first place.</strong>
+</li>
+</ul>
+
+<h2 id="extracting-research-ideas-from-10-years-of-iclr">Extracting research ideas from 10 years of ICLR</h2>
+
+<p><strong>The data</strong> We base our analysis on the main papers of all ICLR submissions from 2017 to 2027. We collect them from OpenReview, yielding a corpus of 98,975 PDFs covering 99.9% of PDFs listed on OpenReview as either accepted, withdrawn, or rejected papers. We extract the text of the main paper, discarding the appendix as well as all submissions that only have an abstract.</p>
+
+<p><strong>A taxonomy of research ideas</strong> Next, our goal is to extract the research idea of each paper in a structured format. In AI research, there are arguably four types of papers:</p>
+<ul class="tight-list">
+  <li>
+<em>method</em> papers propose a technical contribution such as a new algorithm,</li>
+  <li>
+<em>observation</em> papers examine empirical or theoretical findings about existing models,</li>
+  <li>
+<em>dataset or benchmarking</em> work contributes new datasets or unified comparisons,</li>
+  <li>
+<em>survey</em> papers synthesize existing literature.</li>
+</ul>
+
+<p>We focus on the extraction of research ideas of method and observation papers, as these propose novel ideas instead of re-evaluating existing work. For these two paper types, we extract a structured summary of their research ideas. Following <d-cite key="baek2025researchagent"></d-cite>, we define a research idea as three components: a <em>problem</em>, a <em>method</em> to solve the problem, and an <em>evaluation framework</em> to assess how well the method has solved the problem at hand. We dissect each of these into granular items as illustrated below. For example, we break each problem down into a <em>task</em> (e.g., mathematical reasoning), <em>challenges</em> (e.g., vanishing gradients), and <em>relevance</em> (e.g., reward hacking risks misalignment).</p>
+
+<div class="l-body">
+  
+
+
+
+<figure>
+  <picture>
+    <!-- Auto scaling with imagemagick -->
+    <!--
+      See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
+      https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
+    -->
+    
+      
+        <source class="responsive-img-srcset" srcset="img/extraction_figure-480.webp 480w,img/extraction_figure-800.webp 800w,img/extraction_figure-1400.webp 1400w," type="image/webp" sizes="95vw"></source>
+      
+    
+    <img src="img/extraction_figure.png" class="img-fluid" width="100%" height="auto" alt="Extraction of research ideas from ICLR submissions. Top: a row of paper stacks, the first labelled 2017 and the last 2027, with an ellipsis in the middle, next to the ICLR logo. A bracket gathers them into arrows to three boxes, Problem, Method and Evaluation. Under Problem: Task, Challenges, Relevance. Under Method: Tools, unfolded into dark green Tool 1 and Tool 2, and Hypotheses. Under Evaluation: Metrics, Datasets, Baselines, Underlying models." loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });">
+  </picture>
+
+  
+</figure>
+
+</div>
+
+<p>Importantly, we extract the method of a paper as a list of <em>tools</em>. We assume that a novel method can be represented as a combination of old and new techniques. To give an example, the Transformer paper’s <d-cite key="vaswani2017attention"></d-cite> tools are scaled dot-product attention, self-attention, multi-head attention, position-wise feed-forward network, positional encoding, etc. Besides testing a new combination of tools, a paper may formulate <em>hypotheses</em>, which are typically the core contribution of observation papers. An example is whether “deep generative models know what they don’t know” <d-cite key="nalisnick2019deep"></d-cite>. See the full extraction template and Transformer example below.</p>
+
+<details>
+  <summary>Extraction template (click to open)</summary>
+
+  <div class="language-json highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"Paper Type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Method | Observation"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"Problem"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Challenges"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Relevance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Method"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Hypotheses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Evaluation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Metrics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Datasets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Baselines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Underlying Models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;string&gt;"</span><span class="p">,</span><span class="w"> </span><span class="s2">"..."</span><span class="p">]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Research Idea"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;string&gt;"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>  </div>
+
+</details>
+
+<details>
+  <summary>Example: the extraction for “Attention Is All You Need” <d-cite key="vaswani2017attention"></d-cite> (click to open)</summary>
+
+  <div class="language-json highlighter-rouge">
+<div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"Paper Type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Method"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"Problem"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sequence transduction, evaluated on machine translation and English constituency parsing."</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"Challenges"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"inherently sequential computation of recurrent models precludes parallelization within training examples"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"memory constraints limit batching across examples at longer sequence lengths"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"learning long-range dependencies between distant positions"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"parsing output is subject to strong structural constraints and is significantly longer than the input"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"RNN sequence-to-sequence models fail to attain state-of-the-art results in small-data regimes"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Relevance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sequence modeling and transduction problems such as language modeling and machine translation are dominated by recurrent or convolutional encoder-decoder models whose sequential computation makes training slow and costly."</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Method"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Tools"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Transformer"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An encoder-decoder sequence transduction architecture built from stacked self-attention and point-wise fully connected layers, using no recurrence and no convolution."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Scaled Dot-Product Attention"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An attention function that weights values by a softmax over the dot products of a query with all keys, with the dot products scaled down by the square root of the key dimension to avoid extremely small gradients."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Multi-Head Attention"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A mechanism that linearly projects queries, keys and values several times with different learned projections, applies attention to each projection in parallel, and concatenates and projects the results so the model can jointly attend to different representation subspaces at different positions."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Self-Attention"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An attention mechanism relating different positions of a single sequence to compute a representation of that sequence."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Encoder-Decoder Attention"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An attention sub-layer in which queries come from the previous decoder layer and keys and values come from the encoder output, letting every decoder position attend over all input positions."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Masked Decoder Self-Attention"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A decoder self-attention sub-layer that masks out connections to subsequent positions so that each prediction depends only on known outputs at earlier positions, preserving the auto-regressive property."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Position-wise Feed-Forward Network"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A fully connected network of two linear transformations with a ReLU activation in between, applied to each position separately and identically."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sinusoidal Positional Encoding"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fixed sine and cosine functions of different frequencies added to the input embeddings to inject information about token position."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Residual Connections with Layer Normalization"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A residual connection around each sub-layer followed by layer normalization of the summed sub-layer input and output."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shared Embedding and Pre-Softmax Weights"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A single weight matrix shared between the input embedding layer, the output embedding layer and the pre-softmax linear transformation."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Adam Optimizer with Warmup Learning Rate Schedule"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Adam optimizer with a learning rate that increases linearly for a fixed number of warmup steps and then decreases proportionally to the inverse square root of the step number."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Residual Dropout"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Dropout applied to the output of each sub-layer before it is added to the sub-layer input and normalized, and to the sums of embeddings and positional encodings."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Label Smoothing"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A regularization technique that makes the model less certain about training targets."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Byte-Pair Encoding and Word-Piece Vocabulary"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Subword tokenization schemes that encode sentences as sequences of tokens from a fixed vocabulary."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Checkpoint Averaging"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Obtaining a single final model by averaging the parameters of the last several saved checkpoints."</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Beam Search with Length Penalty"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"definition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A decoding procedure that keeps a fixed number of candidate output sequences at each step and applies a penalty based on output length."</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Hypotheses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"N/A"</span><span class="p">]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Evaluation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"Metrics"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"BLEU"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"perplexity"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"F1"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"training cost in floating point operations"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"number of parameters"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Datasets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"WMT 2014 English-German"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"WMT 2014 English-French"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"newstest2013"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"newstest2014"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Wall Street Journal portion of the Penn Treebank"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"high-confidence corpus"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"BerkleyParser corpus"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Baselines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"ByteNet"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Deep-Att + PosUnk"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"GNMT + RL"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"ConvS2S"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"MoE"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Deep-Att + PosUnk Ensemble"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"GNMT + RL Ensemble"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"ConvS2S Ensemble"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Vinyals &amp; Kaiser et al. (2014)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"BerkeleyParser (Petrov et al. (2006))"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Zhu et al. (2013)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Recurrent Neural Network Grammar (Dyer et al. (2016))"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Huang &amp; Harper (2009)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"McClosky et al. (2006)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Luong et al. (2015)"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"Underlying Models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"Transformer (base model)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Transformer (big)"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"Transformer (4 layers)"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"Research Idea"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Replace recurrence and convolution in encoder-decoder sequence transduction models entirely with attention mechanisms, yielding the Transformer, which is more parallelizable, trains significantly faster, and achieves state-of-the-art translation quality."</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>  </div>
+
+</details>
+
+<p><strong>A corpus of research ideas</strong> We prompt Claude Haiku 5.5 (high effort, thinking off) to read each paper and extract the research idea using the above structure, processing each paper independently via the Anthropic API. This results in a corpus of 92K idea triplets covering on average 10 tools, 1.5 hypotheses, 6 metrics, 5 datasets, 6 baselines, and 3 underlying models per paper. To match the same tools referenced by Haiku 5.5 differently across papers (e.g., LoRA vs. Low-Rank Adaptation vs. LoRA Module), we embed the tools’ names and their one-sentence definitions using the Qwen3-Embedding-4B sentence embedding model <d-cite key="zhang2025qwen3embedding"></d-cite>. We merge tool clusters with average cosine similarity larger than 0.85 together, resulting in a total of 614K tools over the 11 submission cycles.</p>
+
+<h2 id="measuring-excessive-use-of-tools">Measuring excessive use of tools</h2>
+
+<p>To examine how LLMs are used for idea generation in AI research, we compare the problem–method–evaluation triplets extracted from papers published before and after the widespread adoption of LLMs. In this post, we focus on the method: specifically, <span style="font-weight: 700;">whether the set of techniques researchers combine to solve a problem has shifted</span>. LLMs likely also affect how researchers choose problems, formulate hypotheses, and design evaluations. Our methodology could be extended to detect those changes too, which we leave for future work.</p>
+
+<p><strong>Excess statistics</strong> Since it has been shown that in scientific writing, LLM usage can be quantified by a sudden spike in <em>excess vocabulary</em> such as “delve” or “crucial” <d-cite key="kobak2025delving"></d-cite>, we too use excess statistics to quantify the impact of LLMs on a paper’s tool set. We track annual tool usage and identify shifts relative to prior years.</p>
+
+<p>Concretely, for every tool \(m\) at time \(t\) (conference year, e.g., 2027), we compare the actual observed frequency \(p_t(m)\), i.e., the share of papers in year \(t\) that use \(m\), with a counterfactual frequency \(q_t(m)\) based on the linear extrapolation of previous years. As in <d-cite key="kobak2025delving"></d-cite>, we use a simple, conservative linear extrapolation for the counterfactual frequency, \(q_t(m) = p_{t-1}(m) + \max(0, p_{t-1}(m) - p_{t-2}(m))\). A large difference between \(p_t(m)\) and \(q_t(m)\) indicates an excess use of tool \(m\). Two metrics are used to reveal excess tools:</p>
+
+<div style="border: 1px solid #c9d3ce; border-radius: 8px; padding: 14px 18px 2px; margin-bottom: 1.2em;">
+
+  <ul>
+    <li>
+<strong>Excess gap</strong> is the absolute difference between the observed and counterfactual frequency</li>
+  </ul>
+
+\[\delta_t(m) = p_t(m) - q_t(m).\]
+
+  <ul>
+    <li>
+<strong>Excess ratio</strong> is the relative difference between the observed and counterfactual frequency</li>
+  </ul>
+
+\[r_t(m) = \frac{p_t(m)}{q_t(m)}.\]
+
+</div>
+
+<p>For example, an excess gap of \(\delta_t(m) = 0.05\) means the share of papers using the tool is 5 percentage points larger than expected. An excess ratio of \(r_t(m)=10\) means the share of papers is 10 times higher than expected. The excess ratio flags increases in tools with low \(p_t(m)\), e.g., an observed frequency of \(p_t(m)=0.001\) vs. an expected frequency of \(q_t(m)=0.0001\) has a high ratio of 10 but only a small gap of 0.0009.</p>
+
+<p><strong>Excess tools reflect AI literature trends until 2026</strong> The figure below shows the top 25 excess tools per ratio and gap since 2019. Turning to the first ICLR cycle after the release of ChatGPT in November 2022 (ICLR 2024, submission deadline 09/2023), we can rediscover the main trends at the time, such as <em>low-rank adaptation</em> <d-cite key="hu2022lora"></d-cite> or <em>chain-of-thought prompting</em> <d-cite key="wei2022chain"></d-cite>. Up to 2026, the top excess tools are very intuitive to anyone familiar with the field.</p>
+
+<p><strong>Niche statistical procedures spike in 2027</strong> As expected, 2026 frontier techniques such as <em>harness</em> and <em>on-policy distillation</em> are among the steepest growing methods in this year’s ICLR submissions. Surprisingly, however, <strong><em>Holm correction</em>, <em>bootstrap resampling</em>, and <em>two one-sided tests for equivalence</em> exhibit comparable growth rates to frontier techniques</strong>. Unlike novel methods, these procedures are decades old, and recent advances in AI offer no evident explanation for their sudden rise in adoption.</p>
+
+<div class="l-page">
+  <iframe src="html/excess_top_terms.html" frameborder="0" scrolling="yes" height="740px" width="100%"></iframe>
+</div>
+
+<p>Browsing the top 200 tools in the table below, we see that many more statistical procedures or established tools are among them. For example, the sign-flip permutation test rose from nearly 0% frequency in earlier years to 218 papers in 2027. This is the same growth rate as Jacobian Lens – an interpretability tool proposed by Anthropic in July this year.</p>
+
+<div class="l-body">
+  <iframe src="html/excess_table.html" frameborder="0" scrolling="yes" height="560px" width="100%"></iframe>
+</div>
+
+<p>Below you can look up the 2,000 most used tools.</p>
+
+<div class="l-body">
+  <iframe src="html/tool_lookup.html" frameborder="0" scrolling="no" height="440px" width="100%"></iframe>
+</div>
+
+<h2 id="tracing-the-source-of-the-excess-use">Tracing the source of the excess use</h2>
+
+<p>Something must have prompted many authors to use or study a certain technique. We next ask where the spark of tool use comes from. If it is caused by standard trends in the literature, we should be able to track it back to a few breakthrough papers. Note that this argument holds not only for newly developed techniques (e.g., LoRA <d-cite key="hu2022lora"></d-cite>), but also for old techniques that are rediscovered, for example by papers advocating for better statistical evaluations. If the tool seemingly appears from “nowhere,” it is an indicator that LLMs have popularized its use.</p>
+
+<p><strong>Citation overlap</strong> To trace the source of tool use, we analyze the overlap of references among all papers using the same excess tool. Concretely, if most papers using a tool cite the same paper, we can assume that this base paper inspired the use of the technique. If there is no overlapping literature of recent work, the sudden spike of tool use cannot be explained by the stream of literature alone, which is a strong indicator that AI assistance has popularized it.</p>
+
+<p><strong>Top excess tools cannot be attributed to research trends</strong> The Sankey plot below displays citation links from the tool-using papers (left) to their references (right) for the top excess tools by excess ratio and excess gap. The plot distinguishes trends from LLM suggestions. Some excess tools are clearly attributed to recent breakthroughs, as most papers share the same set of <em>recent</em> references (e.g., the <em>on-policy distillation</em> stream sparked by Agarwal et al., 2024 <d-cite key="agarwal2024onpolicy"></d-cite>). <strong>Remarkably, many excess tools (5 out of the top 12) cannot be attributed to a clear recent stream of literature.</strong> These are <em>paired bootstrap resampling</em>, <em>stop-gradient operation</em>, <em>two one-sided tests for equivalence</em>, <em>Holm correction</em>, and <em>task-cluster bootstrap</em>. Importantly, the lack of attribution cannot be explained by the tool being a widely used, old tool. The reverse Kullback-Leibler divergence has been around for decades, yet the sudden spike is clearly attributed to its use in Agarwal et al., 2024 <d-cite key="agarwal2024onpolicy"></d-cite>.</p>
+
+<div class="l-page">
+  <iframe src="html/reference_sankeys.html" frameborder="0" scrolling="yes" height="910px" width="100%"></iframe>
+</div>
+<div class="caption" style="text-align: justify;">
+  The Sankey plot links tool-using papers (left) to their top references (right). Link color shows how widely a reference is shared, with dark green for references cited by most papers and light green for those cited by a small share only. The vertical space a reference occupies on the right shows how concentrated the reference pool is: each plot includes only the top references that jointly account for 5% of links, so a few wide bands mean the field relies on a small shared set, while many thin bands mean each reference is only a small slice of a large pool spanning distinct literature streams.
+</div>
+
+<h2 id="how-essential-are-excess-tools-to-the-paper-s-contribution">How essential are excess tools to the paper’s contribution?</h2>
+
+<p>We next ask how important the role of potentially AI-suggested tools is in each paper. If these tools were of high importance, this might suggest that AI is already heavily influencing how researchers solve problems. In contrast, a smaller part of the contribution or a part of the evaluation suggests that ideas for problem solving are not “sampled” from a model, but that the model assists in smaller subproblems of the research question.</p>
+
+<p>We pick the tools among the top 15 excess tools by gap and ratio that cannot be attributed to a recent set of shared literature. We randomly sample 1000 papers from the set of roughly 2000 affected submissions. Claude Opus 5.5 agents are tasked to read each paper and annotate the role of the tool in the paper: <em>Evaluation</em> (e.g., confidence interval, significance test), <em>minor contribution</em> (e.g., training trick, default loss function), or <em>major contribution</em> (e.g., new training paradigm, calibration procedure to control error rates).</p>
+
+<p><strong>Excess tools are mainly used in evaluation or as minor method components</strong> The figures below show tool contribution per paper type (left) and per tool (right). Roughly three quarters of affected papers are proposing a method, while one quarter are reporting observations. Intuitively, excess tools in observation papers are mostly used for evaluation. For method papers, in 81% of cases they are only a minor contribution to the overall method, and in 13% a core contribution. The tools most often used as a major contribution are <em>bounded residual correction</em> and <em>Ridge regression</em>. Statistical excess tools are also used in method papers as a core part of the methodology: Examples include a paper proposing a grouped version of the Benjamini-Hochberg procedure for multiple-testing correction or a monitoring paper using Holm correction to maintain risk guarantees. Overall, this suggests that the impact of LLMs on tool choices goes beyond statistical evaluation alone and also affects the design of new methods.</p>
+<div class="l-page">
+  <iframe src="html/tool_contribution.html" frameborder="0" scrolling="yes" height="520px" width="100%"></iframe>
+</div>
+
+<h2 id="discussion">Discussion</h2>
+
+<p>In this blog post, we showed that, coinciding with the growing use of LLMs in research, a set of long-established tools has re-entered the mainstream literature. Their spike is as large as that of recent research breakthroughs. The effect spans a variety of tools, but is strongest for mathematically involved tools that are easy to plug in, such as hypothesis tests or loss functions. As AI advances, we may see this trend continue up the ladder of abstraction: having moved from the words we write to the low-level tools we use, it may next affect higher-level concepts, such as the kinds of research questions we ask.</p>
+
+<p>Our results open up new questions, two of which stand out: why are we seeing this effect, and is it a good thing? The answer to the second depends on the first, and on what other consequences the same mechanism may have. We think the answers lie in the tension between two narratives, monoculture and multiplicity <d-cite key="gorecki2025monoculture"></d-cite>: does the use of LLMs push science towards uniformity or towards variety?</p>
+
+<p><strong>Monoculture</strong> In the arguably worst-case scenario, this year’s tool spike is a symptom of an underlying mechanism driving science towards a monoculture: researchers’ ideas converge on a narrow, homogeneous set, and minority ideas with potential for great innovation are crowded out. This interpretation has supporting evidence in adjacent settings: using AI for creative writing reduces the overall diversity of stories <d-cite key="doshi2024generative"></d-cite>, and using AI tools in natural science research shrinks the collective volume of scientific topics studied <d-cite key="hao2026aitools"></d-cite>. For tool use in AI research, this scenario suggests that researchers ask the same few models how to solve the problem at hand, i.e., which tools to use. Biases from model training could overrepresent certain techniques (e.g., Holm correction as a multiple-testing correction), and new papers entering the training data would reinforce this bias, slowly concentrating the probability mass of generative language models on a limited set of techniques. Importantly, although papers using these tools may address fundamentally different problems, if the ways they solve them converge, it may limit overall scientific imagination <d-cite key="zhang2026renaissance,traberg2026monoculture"></d-cite>.</p>
+
+<p><strong>Multiplicity</strong> In the second scenario, using LLM assistance broadens a researcher’s knowledge base by exposing them to tools outside their expertise. LLMs lower the barrier to methods that are barely accessible to the researcher and would require a knowledgeable colleague outside the lab or considerable time to learn. The suggested tools may suit the problem at hand better. Under this scenario, certain tools are overrepresented because LLMs resurface older work that was lost in the research canon (e.g., Holm correction from 1979) and overshadowed by better-known alternatives (e.g., Bonferroni correction). Such rediscoveries increase research diversity and may offer better solutions: Holm correction, for instance, is less conservative than Bonferroni. However, multiplicity has drawbacks too. First, it can lead to arbitrariness: researchers can try tools until one works, e.g., switching statistical tests until results become significant, which risks a culture of p-hacking. Second, AI can diversify each researcher’s work by sampling beyond their own knowledge, yet collectively shrink the overall knowledge pool if the same tools are suggested to everyone <d-cite key="doshi2024generative"></d-cite>.</p>
+
+      </d-article>
+
+      <d-appendix>
+        <h3 class="ms-cite-h">Citation</h3>
+        <div class="ms-cite">
+          <p>Please cite this post as</p>
+          <div class="ms-cite-box"><p id="cite-plain">Mona Schirmer, Edward Eichhorn, Metod Jazbec, Eric Nalisnick, and Michael Muthukrishna. &ldquo;Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions.&rdquo; December 2026. https://monasch.github.io/blog/ai-influence-on-iclr-submissions/</p><button class="ms-copy" data-target="cite-plain">Copy</button></div>
+          <p>or in BibTeX</p>
+          <div class="ms-cite-box"><pre id="cite-bib">@misc{schirmer2026holm,
+  title        = {{Is Holm Correction the New ``Delve''? Tracing AI Influence on Research Design in ICLR Submissions}},
+  author       = {Schirmer, Mona and Eichhorn, Edward and Jazbec, Metod and Nalisnick, Eric and Muthukrishna, Michael},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://monasch.github.io/blog/ai-influence-on-iclr-submissions/}},
+  note         = {Blog post}
+}</pre><button class="ms-copy" data-target="cite-bib">Copy</button></div>
+        </div>
+        <hr class="ms-sep">
+        <script>
+          document.querySelectorAll('.ms-copy').forEach(b => b.addEventListener('click', () => {
+            navigator.clipboard.writeText(document.getElementById(b.dataset.target).innerText).then(() => {
+              b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
+          }));
+        </script>
+        <d-footnote-list></d-footnote-list>
+        <d-citation-list></d-citation-list>
+      </d-appendix>
+
+      <d-bibliography src="references.bib"></d-bibliography>
+
+      
+    </div>
+
+    <!-- Footer -->
+    
+
+
+  
+
+
+
+    <!-- JavaScripts -->
+    <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script>
+
+<!-- Core navigation/runtime scripts -->
+<script src="../assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script>
+
+
+<!-- Custom overrides -->
+<script src="../assets/js/distillpub/overrides.js"></script>
+
+
+  <!-- Charts and Diagrams -->
+  
+
+
+
+
+
+  <!-- Math and Tikzjax -->
+  
+<script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script>
+<script src="../assets/al_math/js/mathjax-setup.js"></script>
+
+
+
+
+
+<!-- Tooltips & popovers runtime -->
+<script src="../assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script>
+
+
+
+<!-- Load Common JS -->
+<script src="../assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script>
+<script defer src="../assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script>
+<script defer src="../assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script>
+
+<!-- Jupyter Open External Links New Tab -->
+<script defer src="../assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script>
+
+<!-- Removed Badges -->
+
+
+
+  <!-- Analytics -->
+  
+
+
+
+
+
+  <!-- Image Features -->
+  
+<!-- Medium Zoom JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
+<script defer src="../assets/al_img_tools/js/zoom.js"></script>
+
+
+
+
+
+  <!-- Scrolling Progress Bar -->
+  <script defer src="../assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script>
+
+
+
+
+
+  <!-- Back to Top -->
+  
+  
+  
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script>
+  
+  <script>
+    addBackToTop();
+  </script>
+
+
+
+  <!-- Search -->
+
+
+
+
+  
+
+
+  
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c0a1a9d6d3845278a3008464ff1687b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

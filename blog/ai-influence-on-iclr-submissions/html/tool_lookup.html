@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look up a tool</title>
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 4px 6px 12px; font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1d2421; background: #fff; }
+  .controls { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.96); backdrop-filter: blur(4px);
+              display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; padding: 10px 2px 12px;
+              border-bottom: 1px solid #e3e8e5; margin-bottom: 6px; }
+  .ctrl-label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+                 color: #66706b; margin-bottom: 6px; }
+  .vega-bind-name { display: none; }
+  #years .vega-bind-name { display: inline; }
+  /* pills: year checkboxes */
+  #years { display: flex; flex-wrap: wrap; gap: 6px; }
+  #years .vega-bind label { display: inline-flex; cursor: pointer; }
+  #years input { position: absolute; opacity: 0; pointer-events: none; }
+  #years .vega-bind { border: 1px solid #e3e8e5; border-radius: 999px; padding: 5px 12px; font-size: 13px;
+                      font-variant-numeric: tabular-nums; color: #66706b; background: #fff; transition: all .15s;
+                      cursor: pointer; user-select: none; }
+  #years .vega-bind:hover { border-color: #0f7a6c; color: #0f7a6c; }
+  #years .vega-bind:has(input:checked) { background: #0f7a6c; border-color: #0f7a6c; color: #fff; }
+  /* segmented control: radio buttons */
+  .vega-bind-radio { display: inline-flex; border: 1px solid #e3e8e5; border-radius: 999px; overflow: hidden; }
+  .vega-bind-radio input { position: absolute; opacity: 0; pointer-events: none; }
+  .vega-bind-radio label { padding: 5px 14px; font-size: 13px; color: #66706b; cursor: pointer; transition: all .15s;
+                            border-left: 1px solid #e3e8e5; }
+  .vega-bind-radio label:first-of-type { border-left: 0; }
+  .vega-bind-radio label:hover { color: #0f7a6c; }
+  .vega-bind-radio label:has(input:checked) { background: #0f7a6c; color: #fff; }
+  /* dropdown */
+  select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; color: #1d2421;
+            border: 1px solid #e3e8e5; border-radius: 999px; padding: 5px 30px 5px 14px; cursor: pointer;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2366706b'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  select:hover, select:focus { border-color: #0f7a6c; outline: none; }
+  input[type=search] { font: inherit; font-size: 14px; width: min(340px, 80vw); padding: 7px 14px 7px 34px;
+            border: 1px solid #e3e8e5; border-radius: 999px; outline: none; color: #1d2421;
+            background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2366706b' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='M9.5 9.5L13 13'/%3E%3C/svg%3E") no-repeat 13px center; }
+  input[type=search]:focus { border-color: #0f7a6c; box-shadow: 0 0 0 3px rgba(15,122,108,.12); }
+  #vis { width: 100%; }
+  #vis .vega-embed { width: 100%; display: block !important; }
+  #vis .vega-embed summary { display: none; }
+  #vg-tooltip-element td.value { max-width: 340px; white-space: normal; }
+  .vg-tooltip { font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif !important; border-radius: 6px !important; border: 1px solid #e3e8e5 !important;
+                 box-shadow: 0 4px 14px rgba(0,0,0,.08) !important; }
+.controls{position:static;border:0;padding-bottom:4px}
+  #q { }
+  #status { font-size: 12.5px; color: #66706b; margin: 2px 2px 6px; min-height: 1.2em; }
+.controls{position:static;border:0;padding-bottom:4px}</style>
+</head>
+<body>
+<div class="controls"><div><span class="ctrl-label">Look up a tool</span><input type="search" id="q" value="flow matching" autocomplete="off" placeholder="Search a tool, e.g. diffusion, lora, holm  (10 most used matches shown)" aria-label="Search a tool"></div></div>
+<div id="vis"></div>
+<script>
+const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027], B = [475, 990, 1541, 2545, 2925, 3346, 4821, 6985, 10742, 18010, 39812], CH = 1000, SECRET = "hc-26-ms";
+const STOP = new Set(["a", "an", "and", "as", "at", "based", "by", "for", "from", "in", "of", "on", "or", "the", "to", "using", "via", "with"]);
+const M32 = x => x >>> 0;
+function fnv(s) { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; }
+function hex(x) { return x.toString(16).padStart(8, "0"); }
+function fname(l) { return "d/" + hex(fnv(SECRET + l)) + hex(fnv(l + SECRET)) + ".bin"; }
+function unscramble(buf, seed) {
+  const u = new Uint8Array(buf); let a = seed | 0;
+  for (let i = 0; i < u.length; i += 4) {
+    a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    const v = (t ^ t >>> 14) >>> 0;
+    for (let k = 0; k < 4 && i + k < u.length; k++) u[i + k] ^= (v >>> (8 * k)) & 255;
+  }
+  return u;
+}
+const cache = new Map();
+function load(l) {
+  if (!cache.has(l)) cache.set(l, fetch(fname(l)).then(r => { if (!r.ok) return ""; return r.arrayBuffer().then(b => {
+    const s = new Blob([unscramble(b, fnv("k" + SECRET + l))]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(s).text(); }); }).catch(() => ""));
+  return cache.get(l);
+}
+function norm(s) { return s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^0-9a-z]+/g, " ").trim(); }
+async function details(cids) {
+  const out = new Map();
+  for (const sh of [...new Set(cids.map(c => Math.floor(c / CH)))]) {
+    for (const line of (await load("c/" + sh)).split("\n")) {
+      const f = line.split("\t"); const c = +f[0]; if (!cids.includes(c)) continue;
+      const n = new Array(YEARS.length).fill(0);
+      if (f[3]) for (const kv of f[3].split(",")) { const [k, v] = kv.split(":"); n[+k] = +v; }
+      out.set(c, { term: f[1], aka: f[2], n, def: f[4] || "" });
+    }
+  }
+  return out;
+}
+let view, seq = 0;
+const status = { textContent: "" };          // no status line shown
+async function search(raw) {
+  const my = ++seq, qn = norm(raw);
+  if (qn.length < 2) { status.textContent = "Type at least two letters."; return view.data("rows", []).runAsync(); }
+  const ws = qn.split(" "), w = ws.find(x => !STOP.has(x)) || ws[0], key = w.length >= 2 ? w.slice(0, 2) : w + "_";
+  status.textContent = "Searching…";
+  const txt = await load("i/" + key); if (my !== seq) return;
+  const hits = [];
+  for (const line of txt.split("\n")) {
+    if (!line) continue; const t1 = line.indexOf("\t"), t2 = line.indexOf("\t", t1 + 1);
+    if (line.indexOf(" " + qn, t2) >= 0) hits.push([+line.slice(0, t1), +line.slice(t1 + 1, t2)]);
+  }
+  hits.sort((x, y) => y[1] - x[1]);
+  const top = hits.slice(0, 10).map(h => h[0]);
+  const info = await details(top); if (my !== seq) return;
+  const rows = [];
+  top.forEach((c, i) => { const d = info.get(c); if (!d) return; const peak = Math.max(...d.n.map((v, k) => v / B[k]));
+    YEARS.forEach((y, k) => rows.push({ cid: c, term: d.term, aka: d.aka, def: d.def, x: y, p: d.n[k] / B[k], n: d.n[k], peak, match_rank: i + 1 })); });
+  status.textContent = hits.length ? `${hits.length.toLocaleString()} matching tool${hits.length > 1 ? "s" : ""}` + (hits.length > 10 ? ", showing the 10 most used" : "") : "No matching tool.";
+  await view.data("rows", rows).runAsync();
+}
+vegaEmbed("#vis", {"$schema":"https://vega.github.io/schema/vega-lite/v6.json","width":"container","height":300,"autosize":{"type":"fit-x","contains":"padding","resize":true},"padding":{"left":4,"right":6,"top":6,"bottom":4},"data":{"name":"rows"},"encoding":{"x":{"field":"x","type":"quantitative","title":null,"scale":{"domain":[2017,2027],"nice":false},"axis":{"values":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027],"format":"d","grid":false,"domainColor":"#e3e8e5","tickColor":"#e3e8e5","labelFlush":false,"labelOverlap":"parity","labelSeparation":4}},"y":{"field":"p","type":"quantitative","title":"share of papers listing the tool","axis":{"format":".1%","tickCount":5,"domain":false,"ticks":false,"gridColor":"#e3e8e5"}},"color":{"field":"term","type":"nominal","title":null,"scale":{"range":["#0f7a6c","#6a9a1f","#2b6cb0","#c9852b","#8e5ba8","#c2504a","#3e9bb5","#7a6a4f","#d16ba5","#4a5a52"]},"sort":{"field":"peak","order":"descending"},"legend":null},"tooltip":[{"field":"term","title":"tool"},{"field":"aka","title":"also called"},{"field":"x","title":"year","format":"d"},{"field":"p","title":"share of papers","format":".2%"},{"field":"n","title":"papers"}]},"layer":[{"layer":[{"mark":{"type":"line","strokeWidth":2.4,"interpolate":"monotone"}},{"mark":{"type":"point","filled":true,"size":34,"opacity":1}}]},{"transform":[{"filter":"datum.x === 2027"}],"encoding":{"y":{"field":"match_rank","type":"quantitative","axis":null,"scale":{"domain":[0.4,16.6],"reverse":true,"nice":false,"zero":false}}},"layer":[{"mark":{"type":"circle","size":90,"opacity":1},"encoding":{"x":{"value":{"expr":"width + 22"}},"tooltip":null}},{"mark":{"type":"text","align":"left","baseline":"middle","fontSize":12,"limit":150,"cursor":"help"},"encoding":{"x":{"value":{"expr":"width + 32"}},"text":{"field":"term"},"color":{"value":"#1d2421"},"tooltip":[{"field":"term","title":"tool"},{"field":"def","title":"definition"},{"field":"aka","title":"also called"}]}}]},{"data":{"values":[{}]},"mark":{"type":"rule","opacity":0},"encoding":{"x":{"value":{"expr":"width + 182"}},"y":{"value":0},"y2":{"value":1},"color":null,"tooltip":null}}],"resolve":{"scale":{"y":"independent"},"axis":{"y":"independent"}},"config":{"font":"'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif","view":{"stroke":null},"axis":{"labelColor":"#66706b","titleColor":"#66706b","labelFontSize":11,"titleFontSize":11,"titleFontWeight":500}}}, { mode: "vega-lite", actions: false, renderer: "svg" }).then(r => {
+  view = r.view; const q = document.getElementById("q"); let tmr;
+  q.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(() => search(q.value), 200); });
+  search(q.value);
+});
+</script>
+</body>
+</html>
