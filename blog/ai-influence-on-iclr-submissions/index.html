@@ -138,6 +138,8 @@
   d-title .title-main { display: block; }
   d-byline .author, d-byline .author .name, d-byline .author a, d-byline .name { color: #000 !important; font-weight: 700; }
   d-byline { border-top: 0 !important; border-bottom: 0 !important; }
+  .ms-update p { grid-column: text; margin: 0 0 1.8em; padding: 10px 14px; background: #e9f2ef; border-left: 4px solid #3580b9; border-radius: 4px; font-size: 1rem; line-height: 1.5; color: rgba(0,0,0,.8); overflow-wrap: anywhere; }
+  .ms-update a { color: #3580b9; text-decoration: underline; }
   .ms-lede { grid-column: text; margin: 0 0 1.6em; padding: 0; }
   img[src*="extraction_figure"] { display: block; width: 80% !important; margin: 0 auto; }   /* extraction figure a bit smaller */
   .ms-lede p { font-size: 1.06rem; line-height: 1.65; color: rgba(0,0,0,.8); margin: 0; }
@@ -285,6 +287,7 @@
       <d-title><h1><span class="title-kicker">Is Holm Correction the New “Delve”?</span><span class="title-main">Tracing AI Influence on Research Design in ICLR Submissions</span></h1></d-title>
       
         <d-byline></d-byline>
+        <div class="ms-update base-grid"><p><strong>Update:</strong> Preprint now available on <a href="https://arxiv.org/abs/2612.37726v1">arXiv</a></p></div>
       
 
       <d-article>
@@ -707,16 +710,18 @@
       <d-appendix>
         <h3 class="ms-cite-h">Citation</h3>
         <div class="ms-cite">
-          <p>Please cite this post as</p>
-          <div class="ms-cite-box"><p id="cite-plain">Mona Schirmer, Edward Eichhorn, Metod Jazbec, Eric Nalisnick, and Michael Muthukrishna. &ldquo;Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions.&rdquo; December 2026. https://monasch.github.io/blog/ai-influence-on-iclr-submissions/</p><button class="ms-copy" data-target="cite-plain">Copy</button></div>
+          <p>Please cite this work as</p>
+          <div class="ms-cite-box"><p id="cite-plain">Mona Schirmer, Edward Eichhorn, Metod Jazbec, Eric Nalisnick, and Michael Muthukrishna. &ldquo;Is Holm Correction the New “Delve”? Tracing AI Influence on Research Design in ICLR Submissions.&rdquo; arXiv preprint arXiv:2612.37726, 2026. https://arxiv.org/abs/2612.37726</p><button class="ms-copy" data-target="cite-plain">Copy</button></div>
           <p>or in BibTeX</p>
-          <div class="ms-cite-box"><pre id="cite-bib">@misc{schirmer2026holm,
-  title        = {{Is Holm Correction the New ``Delve''? Tracing AI Influence on Research Design in ICLR Submissions}},
-  author       = {Schirmer, Mona and Eichhorn, Edward and Jazbec, Metod and Nalisnick, Eric and Muthukrishna, Michael},
-  year         = {2026},
-  month        = dec,
-  howpublished = {\url{https://monasch.github.io/blog/ai-influence-on-iclr-submissions/}},
-  note         = {Blog post}
+          <div class="ms-cite-box"><pre id="cite-bib">@misc{schirmer2026holmcorrectionnewdelve,
+  title         = {{Is Holm Correction the New ``Delve''? Tracing AI Influence on Research Design in ICLR Submissions}},
+  author        = {Mona Schirmer and Edward Eichhorn and Metod Jazbec and Eric Nalisnick and Michael Muthukrishna},
+  year          = {2026},
+  eprint        = {2612.37726},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.37726},
+  note          = {First published as a blog post on 2 December 2026}
 }</pre><button class="ms-copy" data-target="cite-bib">Copy</button></div>
         </div>
         <hr class="ms-sep">
